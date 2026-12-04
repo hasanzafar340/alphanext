@@ -1,0 +1,2180 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f3ee">
+  <meta name="description"
+    content="Alpha Next builds business software, hospital management systems, POS platforms, AI automations and custom digital products.">
+  <title>Alpha Next — Software for the way business works</title>
+  <style>
+    :root {
+      --bg: #ffffff;
+      --surface: #ffffff;
+      --ink: #111820;
+      --muted: #626d78;
+      --line: #e4e8ed;
+      --accent: #1769d2;
+      --accent2: #6ea8f5;
+      --dark: #111820;
+      --dark2: #202b37;
+      --soft: #f5f7fa;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      --sans: Inter, "Helvetica Neue", Arial, sans-serif;
+      --serif: Georgia, "Times New Roman", serif;
+      --max: 1220px;
+    }
+
+    * {
+      box-sizing: border-box
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 90px
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--sans);
+      -webkit-font-smoothing: antialiased
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none
+    }
+
+    button,
+    input,
+    textarea,
+    select {
+      font: inherit
+    }
+
+    button {
+      cursor: pointer
+    }
+
+    .wrap {
+      width: min(var(--max), calc(100% - 64px));
+      margin: auto
+    }
+
+    .topline {
+      height: 34px;
+      background: var(--dark);
+      color: #d4d8cf;
+      display: flex;
+      align-items: center;
+      font: 10px var(--mono);
+      letter-spacing: .07em
+    }
+
+    .topline .wrap {
+      display: flex;
+      justify-content: space-between;
+      align-items: center
+    }
+
+    .topline b {
+      color: #e7a080;
+      font-weight: 500
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(244, 243, 238, .94);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--line)
+    }
+
+    .nav {
+      height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      font-size: 19px;
+      font-weight: 800;
+      letter-spacing: -.06em
+    }
+
+    .logo-mark {
+      width: 33px;
+      height: 33px;
+      background: var(--accent);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-size: 17px;
+      font-weight: 800;
+      letter-spacing: -.1em
+    }
+
+    .logo-word span {
+      color: var(--accent)
+    }
+
+    .navlinks {
+      display: flex;
+      align-items: center;
+      gap: 30px;
+      font-size: 12px;
+      font-weight: 650;
+      color: #555b53
+    }
+
+    .navlinks a {
+      transition: color .2s
+    }
+
+    .navlinks a:hover {
+      color: var(--accent)
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 13px;
+      min-height: 47px;
+      padding: 0 19px;
+      background: var(--accent);
+      border: 1px solid var(--accent);
+      color: white;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: .01em;
+      transition: background .2s, border .2s, transform .2s
+    }
+
+    .btn:hover {
+      background: #a94d30;
+      border-color: #a94d30;
+      transform: translateY(-2px)
+    }
+
+    .btn.dark {
+      background: var(--dark);
+      border-color: var(--dark)
+    }
+
+    .btn.dark:hover {
+      background: #3a413a;
+      border-color: #3a413a
+    }
+
+    .btn.outline {
+      background: transparent;
+      color: var(--ink);
+      border-color: #aeb2a8
+    }
+
+    .btn.outline:hover {
+      background: var(--dark);
+      border-color: var(--dark);
+      color: #fff
+    }
+
+    .btn.small {
+      min-height: 40px;
+      padding: 0 15px;
+      font-size: 11px
+    }
+
+    .arrow {
+      font-size: 17px;
+      line-height: 1
+    }
+
+    .menu {
+      display: none;
+      border: 0;
+      background: none;
+      font-size: 24px
+    }
+
+    .hero {
+      padding: 88px 0 74px;
+      position: relative;
+      overflow: hidden
+    }
+
+    .hero:before {
+      content: "";
+      position: absolute;
+      width: 580px;
+      height: 580px;
+      border: 1px solid #e0e1d9;
+      border-radius: 50%;
+      right: -330px;
+      top: 15px
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: .91fr 1.09fr;
+      gap: 58px;
+      align-items: center;
+      position: relative
+    }
+
+    .kicker {
+      font: 10px var(--mono);
+      letter-spacing: .11em;
+      text-transform: uppercase;
+      color: var(--accent);
+      display: flex;
+      align-items: center;
+      gap: 10px
+    }
+
+    .kicker:before {
+      content: "";
+      width: 24px;
+      height: 1px;
+      background: var(--accent)
+    }
+
+    h1 {
+      font-size: clamp(48px, 6.1vw, 78px);
+      line-height: .99;
+      letter-spacing: -.075em;
+      font-weight: 680;
+      margin: 25px 0 23px;
+      max-width: 620px
+    }
+
+    h1 span {
+      color: var(--accent)
+    }
+
+    .hero-copy {
+      font-size: 15px;
+      line-height: 1.85;
+      color: var(--muted);
+      max-width: 485px;
+      margin: 0 0 30px
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: 11px;
+      flex-wrap: wrap
+    }
+
+    .hero-foot {
+      display: flex;
+      gap: 22px;
+      align-items: center;
+      margin-top: 44px;
+      color: #777d74;
+      font: 10px var(--mono);
+      text-transform: uppercase;
+      letter-spacing: .07em
+    }
+
+    .hero-foot span {
+      display: flex;
+      align-items: center;
+      gap: 8px
+    }
+
+    .dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #8a947c;
+      display: inline-block
+    }
+
+    .product-stage {
+      background: var(--dark);
+      padding: 17px;
+      box-shadow: 0 28px 70px rgba(31, 37, 31, .17);
+      position: relative;
+      min-width: 0
+    }
+
+    .stage-top {
+      height: 32px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: #bfc6bb;
+      font: 9px var(--mono);
+      letter-spacing: .07em;
+      padding: 0 3px 13px
+    }
+
+    .window-dots {
+      display: flex;
+      gap: 5px
+    }
+
+    .window-dots i {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #6e776c
+    }
+
+    .window-dots i:first-child {
+      background: #c15b38
+    }
+
+    .dashboard {
+      background: #f5f5f0;
+      min-height: 350px;
+      display: grid;
+      grid-template-columns: 118px 1fr;
+      color: #252a25
+    }
+
+    .dash-side {
+      background: #e9ebe4;
+      padding: 18px 12px;
+      border-right: 1px solid #daddd3
+    }
+
+    .dash-brand {
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: -.04em;
+      margin-bottom: 25px
+    }
+
+    .dash-brand span {
+      color: var(--accent)
+    }
+
+    .dash-nav {
+      display: grid;
+      gap: 7px
+    }
+
+    .dash-nav div {
+      padding: 8px 7px;
+      font-size: 8px;
+      color: #747b72;
+      display: flex;
+      gap: 7px;
+      align-items: center
+    }
+
+    .dash-nav .active {
+      background: #fff;
+      color: #292e28;
+      border-left: 2px solid var(--accent);
+      font-weight: 700
+    }
+
+    .dash-main {
+      padding: 20px 19px
+    }
+
+    .dash-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 17px
+    }
+
+    .dash-head small {
+      font: 8px var(--mono);
+      color: #858b81
+    }
+
+    .dash-head strong {
+      font-size: 14px;
+      letter-spacing: -.04em
+    }
+
+    .dash-avatar {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: #d9b19b
+    }
+
+    .dash-cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px
+    }
+
+    .metric {
+      background: #fff;
+      border: 1px solid #e2e4dc;
+      padding: 11px 10px
+    }
+
+    .metric label {
+      display: block;
+      font-size: 7px;
+      color: #858b81;
+      margin-bottom: 8px
+    }
+
+    .metric strong {
+      font-size: 17px;
+      letter-spacing: -.06em
+    }
+
+    .metric em {
+      display: block;
+      font: 7px var(--mono);
+      font-style: normal;
+      color: #71856d;
+      margin-top: 5px
+    }
+
+    .dash-content {
+      display: grid;
+      grid-template-columns: 1.25fr .75fr;
+      gap: 9px;
+      margin-top: 10px
+    }
+
+    .panel {
+      background: #fff;
+      border: 1px solid #e2e4dc;
+      padding: 12px;
+      min-height: 130px
+    }
+
+    .panel-title {
+      font-size: 8px;
+      font-weight: 700;
+      margin-bottom: 13px
+    }
+
+    .chart {
+      height: 74px;
+      display: flex;
+      align-items: end;
+      gap: 7px;
+      border-bottom: 1px solid #e5e6df;
+      padding: 0 5px
+    }
+
+    .chart i {
+      display: block;
+      flex: 1;
+      background: #c9d0c2;
+      min-height: 12px
+    }
+
+    .chart i:nth-child(2n) {
+      background: #c15b38
+    }
+
+    .chart i:nth-child(1) {
+      height: 33%
+    }
+
+    .chart i:nth-child(2) {
+      height: 57%
+    }
+
+    .chart i:nth-child(3) {
+      height: 45%
+    }
+
+    .chart i:nth-child(4) {
+      height: 78%
+    }
+
+    .chart i:nth-child(5) {
+      height: 62%
+    }
+
+    .chart i:nth-child(6) {
+      height: 91%
+    }
+
+    .chart i:nth-child(7) {
+      height: 72%
+    }
+
+    .chart i:nth-child(8) {
+      height: 100%
+    }
+
+    .donut {
+      width: 74px;
+      height: 74px;
+      border-radius: 50%;
+      margin: 3px auto;
+      background: conic-gradient(var(--accent) 0 64%, #d8dfd2 64% 88%, #ecece6 88%);
+      position: relative
+    }
+
+    .donut:after {
+      content: "64%";
+      position: absolute;
+      inset: 12px;
+      border-radius: 50%;
+      background: #fff;
+      display: grid;
+      place-items: center;
+      font-size: 12px;
+      font-weight: 750
+    }
+
+    .dash-table {
+      margin-top: 10px;
+      background: #fff;
+      border: 1px solid #e2e4dc;
+      padding: 11px
+    }
+
+    .table-line {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr .5fr;
+      gap: 8px;
+      padding: 7px 0;
+      border-top: 1px solid #eff0eb;
+      font-size: 7px;
+      color: #747b72
+    }
+
+    .table-line.head {
+      border: 0;
+      color: #9a9f96;
+      font: 7px var(--mono);
+      text-transform: uppercase
+    }
+
+    .status {
+      color: #698063;
+      font-weight: 700
+    }
+
+    .stage-label {
+      position: absolute;
+      right: -17px;
+      bottom: 24px;
+      background: var(--accent);
+      color: #fff;
+      padding: 12px 16px;
+      font: 9px var(--mono);
+      letter-spacing: .08em;
+      box-shadow: 0 10px 25px #0002
+    }
+
+    .trust {
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      padding: 21px 0
+    }
+
+    .trust-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px
+    }
+
+    .trust-label {
+      font: 9px var(--mono);
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: #8a9087
+    }
+
+    .trust-item {
+      font-size: 12px;
+      font-weight: 700;
+      color: #666d64;
+      display: flex;
+      align-items: center;
+      gap: 9px
+    }
+
+    .trust-item:before {
+      content: "";
+      width: 5px;
+      height: 5px;
+      background: var(--accent);
+      display: inline-block
+    }
+
+    .section {
+      padding: 105px 0
+    }
+
+    .section-head {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 45px;
+      margin-bottom: 42px
+    }
+
+    .section-head h2 {
+      font-size: clamp(35px, 4.5vw, 55px);
+      line-height: 1.03;
+      letter-spacing: -.07em;
+      font-weight: 650;
+      margin: 17px 0 0;
+      max-width: 610px
+    }
+
+    .section-head p {
+      max-width: 380px;
+      font-size: 13px;
+      line-height: 1.8;
+      color: var(--muted);
+      margin: 0 0 4px
+    }
+
+    .services {
+      background: var(--surface)
+    }
+
+    .service-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      border: 1px solid var(--line)
+    }
+
+    .service {
+      padding: 26px 22px 25px;
+      min-height: 325px;
+      border-right: 1px solid var(--line);
+      display: flex;
+      flex-direction: column;
+      transition: background .25s
+    }
+
+    .service:last-child {
+      border-right: 0
+    }
+
+    .service:hover {
+      background: #efeee7
+    }
+
+    .service-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 39px
+    }
+
+    .service-no {
+      font: 10px var(--mono);
+      color: var(--accent)
+    }
+
+    .service-icon {
+      width: 36px;
+      height: 36px;
+      border: 1px solid #cfd2c8;
+      display: grid;
+      place-items: center;
+      font: 16px var(--mono);
+      color: var(--accent)
+    }
+
+    .service h3 {
+      font-size: 20px;
+      letter-spacing: -.05em;
+      margin: 0 0 12px;
+      line-height: 1.1
+    }
+
+    .service p {
+      font-size: 12px;
+      line-height: 1.75;
+      color: var(--muted);
+      margin: 0 0 22px
+    }
+
+    .service a {
+      margin-top: auto;
+      font: 9px var(--mono);
+      letter-spacing: .07em;
+      text-transform: uppercase;
+      color: var(--accent);
+      display: flex;
+      gap: 9px;
+      align-items: center
+    }
+
+    .service a:hover {
+      color: #853d29
+    }
+
+    .capability {
+      padding-top: 95px
+    }
+
+    .cap-grid {
+      display: grid;
+      grid-template-columns: .85fr 1.15fr;
+      gap: 85px;
+      align-items: start
+    }
+
+    .cap-intro {
+      position: sticky;
+      top: 115px
+    }
+
+    .cap-intro h2 {
+      font-size: clamp(38px, 4.3vw, 55px);
+      letter-spacing: -.07em;
+      line-height: 1.03;
+      margin: 17px 0
+    }
+
+    .cap-intro p {
+      font-size: 13px;
+      line-height: 1.85;
+      color: var(--muted);
+      max-width: 360px
+    }
+
+    .cap-list {
+      border-top: 1px solid var(--line)
+    }
+
+    .cap-row {
+      display: grid;
+      grid-template-columns: 50px 1fr 20px;
+      gap: 15px;
+      padding: 25px 0;
+      border-bottom: 1px solid var(--line);
+      align-items: start
+    }
+
+    .cap-row .num {
+      font: 11px var(--mono);
+      color: var(--accent);
+      padding-top: 4px
+    }
+
+    .cap-row h3 {
+      font-size: 18px;
+      letter-spacing: -.04em;
+      margin: 0 0 7px
+    }
+
+    .cap-row p {
+      font-size: 12px;
+      line-height: 1.75;
+      color: var(--muted);
+      margin: 0;
+      max-width: 500px
+    }
+
+    .cap-row .plus {
+      font: 20px var(--mono);
+      color: #92988e
+    }
+
+    .product-callout {
+      background: var(--dark);
+      color: #f4f4ed;
+      padding: 76px 0
+    }
+
+    .callout-grid {
+      display: grid;
+      grid-template-columns: 1.1fr .9fr;
+      gap: 70px;
+      align-items: center
+    }
+
+    .callout-grid h2 {
+      font-size: clamp(37px, 4.5vw, 57px);
+      line-height: 1.02;
+      letter-spacing: -.07em;
+      font-weight: 620;
+      margin: 17px 0
+    }
+
+    .callout-grid h2 span {
+      color: #e49a78
+    }
+
+    .callout-grid p {
+      font-size: 13px;
+      line-height: 1.85;
+      color: #b9c0b5;
+      max-width: 500px
+    }
+
+    .callout-spec {
+      border: 1px solid #50584e;
+      padding: 24px
+    }
+
+    .spec-top {
+      display: flex;
+      justify-content: space-between;
+      color: #d8ddd3;
+      font: 9px var(--mono);
+      letter-spacing: .08em;
+      border-bottom: 1px solid #50584e;
+      padding-bottom: 15px
+    }
+
+    .spec-line {
+      display: flex;
+      justify-content: space-between;
+      gap: 15px;
+      padding: 13px 0;
+      border-bottom: 1px solid #414940;
+      font-size: 11px
+    }
+
+    .spec-line span:first-child {
+      color: #9ea79a
+    }
+
+    .spec-line span:last-child {
+      color: #eceee7;
+      text-align: right
+    }
+
+    .spec-note {
+      color: #aeb6a9;
+      font: 9px var(--mono);
+      line-height: 1.7;
+      margin-top: 17px
+    }
+
+    .process {
+      background: #eaeae2
+    }
+
+    .process-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      border-top: 1px solid #cfd2c8;
+      margin-top: 44px
+    }
+
+    .process-item {
+      padding: 23px 22px 0 0;
+      margin-right: 22px
+    }
+
+    .process-item .num {
+      font: 11px var(--mono);
+      color: var(--accent)
+    }
+
+    .process-item h3 {
+      font-size: 17px;
+      letter-spacing: -.04em;
+      margin: 25px 0 9px
+    }
+
+    .process-item p {
+      font-size: 12px;
+      line-height: 1.75;
+      color: var(--muted);
+      margin: 0
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 85px;
+      align-items: center
+    }
+
+    .about-art {
+      background: #e5e3d9;
+      min-height: 350px;
+      padding: 25px;
+      position: relative;
+      overflow: hidden
+    }
+
+    .about-art:before {
+      content: "";
+      position: absolute;
+      inset: 25px;
+      border: 1px solid #b9b9ac
+    }
+
+    .about-code {
+      position: relative;
+      background: #252b25;
+      color: #d8dfd2;
+      padding: 22px;
+      font: 10px/2 var(--mono);
+      max-width: 370px;
+      margin: 28px auto;
+      box-shadow: 0 18px 38px #272b2424
+    }
+
+    .about-code .comment {
+      color: #899987
+    }
+
+    .about-code .key {
+      color: #8ebcff
+    }
+
+    .about-code .value {
+      color: #c8d9f1
+    }
+
+    .about-stamp {
+      position: absolute;
+      bottom: 25px;
+      right: 25px;
+      background: var(--accent);
+      color: #fff;
+      padding: 12px 14px;
+      font: 9px var(--mono);
+      letter-spacing: .08em
+    }
+
+    .about-copy h2 {
+      font-size: clamp(36px, 4.3vw, 54px);
+      letter-spacing: -.07em;
+      line-height: 1.03;
+      margin: 17px 0
+    }
+
+    .about-copy p {
+      font-size: 13px;
+      line-height: 1.9;
+      color: var(--muted)
+    }
+
+    .values {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-top: 27px;
+      padding-top: 20px;
+      border-top: 1px solid var(--line)
+    }
+
+    .values strong {
+      display: block;
+      font: 18px var(--serif);
+      margin-bottom: 5px
+    }
+
+    .values span {
+      font: 9px var(--mono);
+      color: #777e74
+    }
+
+    .contact {
+      background: var(--surface)
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: .8fr 1.2fr;
+      gap: 80px
+    }
+
+    .contact-copy h2 {
+      font-size: clamp(39px, 4.5vw, 57px);
+      letter-spacing: -.07em;
+      line-height: 1.02;
+      margin: 17px 0
+    }
+
+    .contact-copy>p {
+      font-size: 13px;
+      line-height: 1.85;
+      color: var(--muted);
+      max-width: 360px
+    }
+
+    .contact-links {
+      margin-top: 32px;
+      border-top: 1px solid var(--line)
+    }
+
+    .contact-link {
+      display: flex;
+      justify-content: space-between;
+      padding: 15px 0;
+      border-bottom: 1px solid var(--line);
+      font-size: 12px
+    }
+
+    .contact-link span {
+      color: var(--muted)
+    }
+
+    .contact-link a {
+      font-weight: 700
+    }
+
+    .contact-link a:hover {
+      color: var(--accent)
+    }
+
+    .form-card {
+      background: #efefe8;
+      border: 1px solid #e0e1d9;
+      padding: 31px
+    }
+
+    .form-card h3 {
+      font-size: 22px;
+      letter-spacing: -.05em;
+      margin: 0 0 8px
+    }
+
+    .form-card>p {
+      font-size: 11px;
+      color: var(--muted);
+      line-height: 1.7;
+      margin: 0 0 23px
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px
+    }
+
+    .field {
+      margin-bottom: 15px
+    }
+
+    .field label {
+      display: block;
+      font: 9px var(--mono);
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      color: #697067;
+      margin-bottom: 7px
+    }
+
+    .field input,
+    .field select,
+    .field textarea {
+      width: 100%;
+      background: #fbfaf6;
+      border: 1px solid #d5d8ce;
+      border-radius: 0;
+      padding: 12px 13px;
+      font-size: 12px;
+      color: var(--ink);
+      outline: none
+    }
+
+    .field input:focus,
+    .field select:focus,
+    .field textarea:focus {
+      border-color: var(--accent)
+    }
+
+    .field textarea {
+      min-height: 92px;
+      resize: vertical
+    }
+
+    .delivery-title {
+      font: 9px var(--mono);
+      text-transform: uppercase;
+      letter-spacing: .08em;
+      color: #697067;
+      margin: 5px 0 10px
+    }
+
+    .delivery {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 18px
+    }
+
+    .delivery input {
+      position: absolute;
+      opacity: 0
+    }
+
+    .delivery label {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 11px 5px;
+      background: #fbfaf6;
+      border: 1px solid #d5d8ce;
+      font-size: 10px;
+      cursor: pointer
+    }
+
+    .delivery input:checked+label {
+      border-color: var(--accent);
+      background: #f6e9e1;
+      color: #99482f
+    }
+
+    .submit {
+      width: 100%
+    }
+
+    .form-hint {
+      font-size: 9px;
+      color: #858b81;
+      line-height: 1.6;
+      margin: 11px 0 0
+    }
+
+    footer {
+      background: var(--dark);
+      color: #f1f2eb;
+      padding: 30px 0
+    }
+
+    .footer-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 23px;
+      border-bottom: 1px solid #454d43
+    }
+
+    footer .logo {
+      color: #f1f2eb
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 22px;
+      font-size: 10px;
+      color: #bdc4b8
+    }
+
+    .footer-links a:hover {
+      color: #8ebcff
+    }
+
+    .footer-bottom {
+      display: flex;
+      justify-content: space-between;
+      gap: 15px;
+      padding-top: 19px;
+      font: 9px var(--mono);
+      color: #929c8e
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity .65s ease, transform .65s cubic-bezier(.2, .7, .2, 1)
+    }
+
+    .reveal.in {
+      opacity: 1;
+      transform: none
+    }
+
+    @media(prefers-reduced-motion:reduce) {
+      html {
+        scroll-behavior: auto
+      }
+
+      *,
+      *:before,
+      *:after {
+        transition: none !important;
+        animation: none !important
+      }
+
+      .reveal {
+        opacity: 1;
+        transform: none
+      }
+    }
+
+    @media(max-width:1000px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+        gap: 42px
+      }
+
+      .hero-copy {
+        max-width: 620px
+      }
+
+      .product-stage {
+        max-width: 720px
+      }
+
+      .service-grid {
+        grid-template-columns: repeat(2, 1fr)
+      }
+
+      .service:nth-child(2) {
+        border-right: 0
+      }
+
+      .service:nth-child(-n+2) {
+        border-bottom: 1px solid var(--line)
+      }
+
+      .cap-grid,
+      .about-grid,
+      .contact-grid {
+        gap: 45px
+      }
+
+      .callout-grid {
+        gap: 35px
+      }
+    }
+
+    @media(max-width:700px) {
+      .wrap {
+        width: calc(100% - 38px)
+      }
+
+      .topline {
+        font-size: 8px
+      }
+
+      .topline .wrap span:last-child {
+        display: none
+      }
+
+      .nav {
+        height: 67px
+      }
+
+      .menu {
+        display: block
+      }
+
+      .navlinks {
+        display: none;
+        position: absolute;
+        top: 67px;
+        left: 0;
+        right: 0;
+        padding: 20px;
+        background: var(--bg);
+        border-bottom: 1px solid var(--line);
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 20px
+      }
+
+      .navlinks.open {
+        display: flex
+      }
+
+      .nav-actions>.btn {
+        display: none
+      }
+
+      .hero {
+        padding: 62px 0 55px
+      }
+
+      h1 {
+        font-size: 53px
+      }
+
+      .hero-copy {
+        font-size: 13px
+      }
+
+      .hero-foot {
+        flex-wrap: wrap;
+        gap: 13px
+      }
+
+      .product-stage {
+        padding: 10px
+      }
+
+      .dashboard {
+        grid-template-columns: 83px 1fr;
+        min-height: 290px
+      }
+
+      .dash-side {
+        padding: 13px 7px
+      }
+
+      .dash-nav div {
+        font-size: 7px;
+        padding: 7px 4px
+      }
+
+      .dash-main {
+        padding: 13px 10px
+      }
+
+      .metric {
+        padding: 8px 6px
+      }
+
+      .metric strong {
+        font-size: 14px
+      }
+
+      .dash-content {
+        grid-template-columns: 1fr .7fr
+      }
+
+      .panel {
+        padding: 8px;
+        min-height: 110px
+      }
+
+      .dash-table {
+        padding: 8px
+      }
+
+      .stage-label {
+        right: -4px;
+        bottom: 12px
+      }
+
+      .trust-row {
+        flex-wrap: wrap;
+        justify-content: flex-start
+      }
+
+      .trust-label {
+        width: 100%
+      }
+
+      .trust-item {
+        font-size: 10px
+      }
+
+      .section {
+        padding: 76px 0
+      }
+
+      .section-head {
+        display: block
+      }
+
+      .section-head p {
+        margin-top: 18px
+      }
+
+      .service-grid {
+        grid-template-columns: 1fr
+      }
+
+      .service {
+        border-right: 0;
+        border-bottom: 1px solid var(--line);
+        min-height: 260px
+      }
+
+      .service:last-child {
+        border-bottom: 0
+      }
+
+      .service-meta {
+        margin-bottom: 28px
+      }
+
+      .cap-grid,
+      .callout-grid,
+      .about-grid,
+      .contact-grid {
+        grid-template-columns: 1fr
+      }
+
+      .cap-intro {
+        position: static
+      }
+
+      .product-callout {
+        padding: 62px 0
+      }
+
+      .process-grid {
+        grid-template-columns: 1fr 1fr;
+        row-gap: 25px
+      }
+
+      .about-art {
+        min-height: 300px
+      }
+
+      .form-card {
+        padding: 23px 18px
+      }
+
+      .form-row {
+        grid-template-columns: 1fr;
+        gap: 0
+      }
+
+      .footer-top,
+      .footer-bottom {
+        align-items: flex-start;
+        flex-direction: column
+      }
+
+      .footer-links {
+        flex-wrap: wrap
+      }
+    }
+
+    /* WHITE / PRECISION TECHNOLOGY DIRECTION */
+    body {
+      background: #fff;
+      color: #111820
+    }
+
+    header {
+      background: rgba(255, 255, 255, .96);
+      border-bottom-color: #e7ebf0
+    }
+
+    .topline {
+      background: #111820;
+      color: #dce3ec
+    }
+
+    .topline b,
+    .kicker,
+    .service-no,
+    .service a,
+    .cap-row .num {
+      color: #1769d2
+    }
+
+    .kicker:before {
+      background: #1769d2
+    }
+
+    .logo-mark {
+      background: #1769d2
+    }
+
+    .logo-word span {
+      color: #1769d2
+    }
+
+    .btn {
+      background: #1769d2;
+      border-color: #1769d2
+    }
+
+    .btn:hover {
+      background: #0e55b3;
+      border-color: #0e55b3
+    }
+
+    .btn.dark {
+      background: #111820;
+      border-color: #111820
+    }
+
+    .btn.dark:hover {
+      background: #2a3542;
+      border-color: #2a3542
+    }
+
+    .btn.outline {
+      border-color: #cbd3dc;
+      color: #111820
+    }
+
+    .btn.outline:hover {
+      background: #111820;
+      border-color: #111820;
+      color: #fff
+    }
+
+    .hero {
+      background: #fff
+    }
+
+    .hero:before {
+      border-color: #edf0f4
+    }
+
+    .hero h1 span {
+      color: #1769d2
+    }
+
+    .hero-copy,
+    .section-head p,
+    .cap-intro p,
+    .service p,
+    .cap-row p,
+    .about-copy p,
+    .contact-copy>p {
+      color: #626d78
+    }
+
+    .product-stage {
+      background: #111820;
+      box-shadow: 0 24px 65px rgba(17, 24, 32, .13)
+    }
+
+    .stage-label {
+      background: #1769d2
+    }
+
+    .trust {
+      background: #fff;
+      border-color: #e4e8ed
+    }
+
+    .trust-item:before {
+      background: #1769d2
+    }
+
+    .services {
+      background: #fff
+    }
+
+    .section {
+      background: #fff
+    }
+
+    .service-grid {
+      display: block;
+      border: 0;
+      border-top: 1px solid #dfe4ea;
+    }
+
+    .service {
+      display: grid;
+      grid-template-columns: 76px minmax(210px, .85fr) minmax(250px, 1.35fr) 155px;
+      gap: 22px;
+      align-items: center;
+      min-height: 0;
+      padding: 25px 8px;
+      border: 0;
+      border-bottom: 1px solid #dfe4ea;
+      background: #fff;
+    }
+
+    .service:hover {
+      background: #f7f9fc
+    }
+
+    .service-meta {
+      display: contents
+    }
+
+    .service-no {
+      grid-column: 1;
+      grid-row: 1;
+      font: 10px var(--mono);
+      color: #1769d2
+    }
+
+    .service-icon {
+      display: none
+    }
+
+    .service h3 {
+      grid-column: 2;
+      grid-row: 1;
+      margin: 0;
+      font-size: 21px
+    }
+
+    .service p {
+      grid-column: 3;
+      grid-row: 1;
+      margin: 0;
+      max-width: 560px
+    }
+
+    .service a {
+      grid-column: 4;
+      grid-row: 1;
+      justify-self: end;
+      white-space: nowrap;
+      color: #1769d2
+    }
+
+    .capability {
+      background: #fff
+    }
+
+    .cap-row .plus {
+      color: #1769d2
+    }
+
+    .product-callout {
+      background: #111820
+    }
+
+    .callout-grid h2 span {
+      color: #8ebcff
+    }
+
+    .callout-spec {
+      border-color: #465363
+    }
+
+    .spec-top {
+      border-color: #465363
+    }
+
+    .spec-line {
+      border-color: #34404d
+    }
+
+    .process {
+      background: #f6f8fb
+    }
+
+    .process-grid {
+      border-color: #d8e0e9
+    }
+
+    .process-item .num {
+      color: #1769d2
+    }
+
+    .about {
+      background: #fff
+    }
+
+    .about-art {
+      background: #f1f5fa
+    }
+
+    .about-art:before {
+      border-color: #cbd7e5
+    }
+
+    .about-code {
+      background: #111820
+    }
+
+    .about-code .key {
+      color: #8ebcff
+    }
+
+    .about-code .value {
+      color: #c8d9f1
+    }
+
+    .about-stamp {
+      background: #1769d2
+    }
+
+    .contact {
+      background: #fff
+    }
+
+    .form-card {
+      background: #f6f8fb;
+      border-color: #e1e7ef
+    }
+
+    .field input,
+    .field select,
+    .field textarea {
+      background: #fff;
+      border-color: #d5dde7
+    }
+
+    .field input:focus,
+    .field select:focus,
+    .field textarea:focus {
+      border-color: #1769d2
+    }
+
+    .delivery label {
+      background: #fff;
+      border-color: #d5dde7
+    }
+
+    .delivery input:checked+label {
+      border-color: #1769d2;
+      background: #eaf2ff;
+      color: #1559ae
+    }
+
+    .contact-link a:hover {
+      color: #1769d2
+    }
+
+    footer {
+      background: #111820
+    }
+
+    footer .logo span[style] {
+      color: #8ebcff !important
+    }
+
+    .footer-links a:hover {
+      color: #8ebcff
+    }
+
+    @media(max-width:1000px) {
+      .service {
+        grid-template-columns: 65px 1fr;
+        gap: 12px 18px;
+        padding: 23px 8px
+      }
+
+      .service-no {
+        grid-column: 1;
+        grid-row: 1
+      }
+
+      .service h3 {
+        grid-column: 2;
+        grid-row: 1
+      }
+
+      .service p {
+        grid-column: 2;
+        grid-row: 2
+      }
+
+      .service a {
+        grid-column: 2;
+        grid-row: 3;
+        justify-self: start
+      }
+    }
+
+    @media(max-width:700px) {
+      .service {
+        grid-template-columns: 48px 1fr;
+        gap: 10px 14px;
+        padding: 22px 5px
+      }
+
+      .service h3 {
+        font-size: 19px
+      }
+
+      .service p {
+        font-size: 12px
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="topline">
+    <div class="wrap"><span><b>ALPHA NEXT</b> &nbsp; / &nbsp; SOFTWARE · SYSTEMS · AUTOMATION</span><span>BUILDING
+        USEFUL TECHNOLOGY, WITH INTENT.</span></div>
+  </div>
+  <header>
+    <div class="wrap nav">
+      <a class="logo" href="#home" aria-label="Alpha Next home"><span class="logo-mark">A.</span><span
+          class="logo-word">ALPHA <span>NEXT</span></span></a>
+      <nav class="navlinks" id="navlinks"><a href="#solutions">Solutions</a><a href="#capabilities">Capabilities</a><a
+          href="#approach">Approach</a><a href="#about">Company</a><a href="#contact">Contact</a></nav>
+      <div class="nav-actions"><a class="btn small" href="#contact">Discuss a project <span
+            class="arrow">↗</span></a><button class="menu" id="menu" aria-label="Toggle menu"
+          aria-expanded="false">☰</button></div>
+    </div>
+  </header>
+  <main>
+    <section class="hero" id="home">
+      <div class="wrap hero-grid">
+        <div class="reveal">
+          <div class="kicker">SOFTWARE & DIGITAL SOLUTIONS</div>
+          <h1>We build the systems behind <span>better business.</span></h1>
+          <p class="hero-copy">Alpha Next turns business ideas into intelligent solutions. From operational software and
+            point-of-sale systems to AI automation and custom websites, we build technology that helps work move
+            forward.</p>
+          <div class="hero-buttons"><a class="btn" href="#solutions">Explore what we build <span
+                class="arrow">↗</span></a><a class="btn outline" href="#contact">Request a demo</a></div>
+          <div class="hero-foot"><span><i class="dot"></i> Business-first development</span><span>Pakistan · Working
+              worldwide</span></div>
+        </div>
+        <div class="product-stage reveal">
+          <div class="stage-top"><span>ALPHA NEXT / PRODUCT PREVIEW</span><span
+              class="window-dots"><i></i><i></i><i></i></span></div>
+          <div class="dashboard">
+            <aside class="dash-side">
+              <div class="dash-brand">ALPHA<span>NEXT</span></div>
+              <div class="dash-nav">
+                <div class="active">▦ &nbsp; Overview</div>
+                <div>▤ &nbsp; Patients</div>
+                <div>◷ &nbsp; Appointments</div>
+                <div>▣ &nbsp; Inventory</div>
+                <div>⌁ &nbsp; Reports</div>
+                <div>⚙ &nbsp; Settings</div>
+              </div>
+            </aside>
+            <div class="dash-main">
+              <div class="dash-head">
+                <div><small>MONDAY, 04 DECEMBER</small><br><strong>Operations overview</strong></div>
+                <div class="dash-avatar"></div>
+              </div>
+              <div class="dash-cards">
+                <div class="metric"><label>Registered records</label><strong>2,480</strong><em>↗ &nbsp; Updated
+                    today</em></div>
+                <div class="metric"><label>Appointments</label><strong>128</strong><em>↗ &nbsp; Today's schedule</em>
+                </div>
+                <div class="metric"><label>Pending tasks</label><strong>16</strong><em>● &nbsp; Needs attention</em>
+                </div>
+              </div>
+              <div class="dash-content">
+                <div class="panel">
+                  <div class="panel-title">Activity overview</div>
+                  <div class="chart"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+                </div>
+                <div class="panel">
+                  <div class="panel-title">Workflow status</div>
+                  <div class="donut"></div>
+                </div>
+              </div>
+              <div class="dash-table">
+                <div class="panel-title">Recent activity</div>
+                <div class="table-line head"><span>Reference</span><span>Department</span><span>Status</span></div>
+                <div class="table-line"><span>AN-02481</span><span>OPD</span><span class="status">Complete</span></div>
+                <div class="table-line"><span>AN-02482</span><span>Accounts</span><span class="status">Active</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="stage-label">SYSTEMS THAT WORK FOR YOU &nbsp; ↗</div>
+        </div>
+      </div>
+    </section>
+
+    <div class="trust">
+      <div class="wrap trust-row"><span class="trust-label">Technology for everyday operations</span><span
+          class="trust-item">Healthcare systems</span><span class="trust-item">Retail & commerce</span><span
+          class="trust-item">Business workflows</span><span class="trust-item">Digital presence</span></div>
+    </div>
+
+    <section class="section services" id="solutions">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <div>
+            <div class="kicker">OUR SOLUTIONS</div>
+            <h2>Purpose-built software. Practical business value.</h2>
+          </div>
+          <p>We focus on technology that solves a clear problem — whether that means managing a complex operation,
+            serving customers faster or removing repetitive work.</p>
+        </div>
+        <div class="service-grid">
+          <article class="service reveal">
+            <div class="service-meta"><span class="service-no">01 / HEALTHCARE</span><span
+                class="service-icon">H+</span></div>
+            <h3>Hospital Management System</h3>
+            <p>Coordinate hospital operations through a connected HMIS covering patient records, OPD, appointments,
+              wards, pharmacy, laboratory, radiology, billing and reporting.</p><a href="#contact"
+              data-service="Hospital Management System">Explore HMIS <span>↗</span></a>
+          </article>
+          <article class="service reveal">
+            <div class="service-meta"><span class="service-no">02 / RETAIL & SALES</span><span
+                class="service-icon">POS</span></div>
+            <h3>Point of Sale Software</h3>
+            <p>Bring sales, products and daily business activity into one straightforward system designed to make
+              transactions and routine management easier.</p><a href="#contact" data-service="POS Systems">Explore POS
+              <span>↗</span></a>
+          </article>
+          <article class="service reveal">
+            <div class="service-meta"><span class="service-no">03 / INTELLIGENT WORKFLOWS</span><span
+                class="service-icon">AI/</span></div>
+            <h3>AI & Business Automation</h3>
+            <p>Automate repetitive processes, organise information and connect everyday tools with purposeful AI-powered
+              workflows that save time.</p><a href="#contact" data-service="AI Automation for Business">Explore
+              automation <span>↗</span></a>
+          </article>
+          <article class="service reveal">
+            <div class="service-meta"><span class="service-no">04 / DIGITAL PRODUCTS</span><span
+                class="service-icon">&lt;/&gt;</span></div>
+            <h3>Web Development</h3>
+            <p>Professional business websites and custom web applications with responsive interfaces, reliable
+              functionality and a clear user experience.</p><a href="#contact" data-service="Web Development">Explore
+              development <span>↗</span></a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section capability" id="capabilities">
+      <div class="wrap cap-grid">
+        <div class="cap-intro reveal">
+          <div class="kicker">ENGINEERING CAPABILITIES</div>
+          <h2>From the first workflow to the finished product.</h2>
+          <p>We combine product thinking, software engineering and automation to deliver digital tools that are useful
+            beyond launch day.</p><a class="btn dark" href="#contact">Tell us what you need <span
+              class="arrow">↗</span></a>
+        </div>
+        <div class="cap-list">
+          <div class="cap-row reveal"><span class="num">01</span>
+            <div>
+              <h3>Custom business applications</h3>
+              <p>Purpose-built dashboards, portals and management platforms that fit your team's real processes.</p>
+            </div><span class="plus">↗</span>
+          </div>
+          <div class="cap-row reveal"><span class="num">02</span>
+            <div>
+              <h3>Workflow & API integration</h3>
+              <p>Connect systems, move information between tools and reduce manual hand-offs across your business.</p>
+            </div><span class="plus">↗</span>
+          </div>
+          <div class="cap-row reveal"><span class="num">03</span>
+            <div>
+              <h3>AI-enabled features</h3>
+              <p>Apply AI where it adds practical value — from document and email workflows to intelligent assistance.
+              </p>
+            </div><span class="plus">↗</span>
+          </div>
+          <div class="cap-row reveal"><span class="num">04</span>
+            <div>
+              <h3>Responsive web experiences</h3>
+              <p>Build accessible, mobile-ready websites and interfaces that present your business with confidence.</p>
+            </div><span class="plus">↗</span>
+          </div>
+          <div class="cap-row reveal"><span class="num">05</span>
+            <div>
+              <h3>Deployment & ongoing improvement</h3>
+              <p>Prepare your solution for real use, refine it through feedback and support the next stage of growth.
+              </p>
+            </div><span class="plus">↗</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="product-callout" id="approach">
+      <div class="wrap callout-grid">
+        <div class="reveal">
+          <div class="kicker">BUILT AROUND YOUR OPERATION</div>
+          <h2>Not another generic tool. <span>A better fit.</span></h2>
+          <p>Every organisation has its own processes, people and priorities. We take time to understand those details,
+            then shape the software around the outcome you need.</p><a class="btn" href="#contact">Book a product
+            discussion <span class="arrow">↗</span></a>
+        </div>
+        <div class="callout-spec reveal">
+          <div class="spec-top"><span>ALPHA NEXT / DELIVERY PRINCIPLES</span><span>01—04</span></div>
+          <div class="spec-line"><span>Product thinking</span><span>Understand before building</span></div>
+          <div class="spec-line"><span>Interface design</span><span>Clear, considered, usable</span></div>
+          <div class="spec-line"><span>Engineering</span><span>Maintainable foundations</span></div>
+          <div class="spec-line"><span>Iteration</span><span>Improve with real feedback</span></div>
+          <div class="spec-note">// THE MEASURE OF GOOD SOFTWARE IS THE WORK IT MAKES BETTER.</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section process">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <div>
+            <div class="kicker">A CLEAR WAY FORWARD</div>
+            <h2>From conversation to working solution.</h2>
+          </div>
+          <p>A straightforward process keeps expectations clear, decisions focused and delivery moving in the right
+            direction.</p>
+        </div>
+        <div class="process-grid">
+          <div class="process-item reveal"><span class="num">01 / DISCOVER</span>
+            <h3>Understand the challenge</h3>
+            <p>We discuss your goals, current workflow and the people who will use the solution.</p>
+          </div>
+          <div class="process-item reveal"><span class="num">02 / DEFINE</span>
+            <h3>Plan the right scope</h3>
+            <p>We identify essential features, priorities and a practical delivery plan.</p>
+          </div>
+          <div class="process-item reveal"><span class="num">03 / DEVELOP</span>
+            <h3>Build and validate</h3>
+            <p>We develop the product, test the important workflows and refine the experience.</p>
+          </div>
+          <div class="process-item reveal"><span class="num">04 / EVOLVE</span>
+            <h3>Launch and improve</h3>
+            <p>We help you put the solution to work and identify meaningful next improvements.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="about">
+      <div class="wrap about-grid">
+        <div class="about-art reveal">
+          <div class="about-code"><span class="comment">// ALPHA NEXT PRINCIPLE</span><br><span class="key">const</span>
+            idea = <span class="value">"business challenge"</span>;<br><span class="key">const</span> approach =
+            [<br>&nbsp;&nbsp;<span class="value">"understand"</span>,<br>&nbsp;&nbsp;<span
+              class="value">"design"</span>,<br>&nbsp;&nbsp;<span class="value">"engineer"</span>,<br>&nbsp;&nbsp;<span
+              class="value">"improve"</span><br>];<br><span class="key">build</span>(idea, approach);</div>
+          <div class="about-stamp">IDEAS INTO INTELLIGENT SOLUTIONS</div>
+        </div>
+        <div class="about-copy reveal">
+          <div class="kicker">ABOUT ALPHA NEXT</div>
+          <h2>Technology should move your business forward.</h2>
+          <p>Alpha Next is a software and digital solutions company focused on making business technology more useful,
+            approachable and effective.</p>
+          <p>We work across business management software, healthcare systems, point-of-sale solutions, AI automation and
+            web development. Our aim is simple: understand the work, solve the right problem and deliver something
+            people can rely on.</p>
+          <div class="values">
+            <div><strong>Clarity</strong><span>Understand the need</span></div>
+            <div><strong>Craft</strong><span>Build with care</span></div>
+            <div><strong>Progress</strong><span>Keep improving</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section contact" id="contact">
+      <div class="wrap contact-grid">
+        <div class="contact-copy reveal">
+          <div class="kicker">START A PROJECT</div>
+          <h2>Let's make your next idea work.</h2>
+          <p>Tell us what your organisation needs. Request a product demonstration, discuss a custom system or ask us
+            about improving an existing workflow.</p>
+          <div class="contact-links">
+            <div class="contact-link"><span>Email</span><a id="emailLink" href="#">Send an email ↗</a></div>
+            <div class="contact-link"><span>WhatsApp</span><a id="waLink" href="#">Start a chat ↗</a></div>
+            <div class="contact-link"><span>SMS</span><a id="smsLink" href="#">Send a text ↗</a></div>
+          </div>
+        </div>
+        <div class="form-card reveal">
+          <h3>Request a demo or consultation</h3>
+          <p>Complete the details below and choose how you would like to contact us. Your message will be prepared in
+            the selected app for you to review and send.</p>
+          <form id="leadForm">
+            <div class="form-row">
+              <div class="field"><label for="name">Your name *</label><input id="name" required autocomplete="name"
+                  placeholder="Full name"></div>
+              <div class="field"><label for="company">Company / organisation</label><input id="company"
+                  autocomplete="organization" placeholder="Business name"></div>
+            </div>
+            <div class="field"><label for="service">What would you like to discuss? *</label><select id="service"
+                required>
+                <option value="">Choose a service</option>
+                <option>Hospital Management System (HMIS)</option>
+                <option>POS Systems</option>
+                <option>AI Automation for Business</option>
+                <option>Web Development</option>
+                <option>Custom Software Development</option>
+                <option>Other / Not sure yet</option>
+              </select></div>
+            <div class="field"><label for="details">Project details *</label><textarea id="details" required
+                placeholder="Briefly describe your requirements or what you would like to see in a demo."></textarea>
+            </div>
+            <div class="delivery-title">Preferred contact method</div>
+            <div class="delivery">
+              <div><input type="radio" name="method" id="email" value="email" checked><label for="email">Email</label>
+              </div>
+              <div><input type="radio" name="method" id="sms" value="sms"><label for="sms">Text message</label></div>
+              <div><input type="radio" name="method" id="whatsapp" value="whatsapp"><label
+                  for="whatsapp">WhatsApp</label></div>
+            </div>
+            <button class="btn submit" type="submit">Prepare enquiry <span class="arrow">↗</span></button>
+            <p class="form-hint">Your selected email, SMS or WhatsApp app will open with the message drafted. You remain
+              in control of sending it.</p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="wrap">
+      <div class="footer-top"><a class="logo" href="#home"><span class="logo-mark">A.</span><span>ALPHA <span
+              style="color:#e49a78">NEXT</span></span></a>
+        <div class="footer-links"><a href="#solutions">Solutions</a><a href="#capabilities">Capabilities</a><a
+            href="#about">Company</a><a href="#contact">Contact</a></div>
+      </div>
+      <div class="footer-bottom"><span>© <span id="year"></span> Alpha Next. All rights reserved.</span><span>Turning
+          business ideas into intelligent solutions.</span></div>
+    </div>
+  </footer>
+
+  <script>
+    /* BUSINESS CONTACT SETTINGS — replace with your real details.
+       Pakistan phone example: 923001234567 (country code, digits only). */
+    const ALPHA_NEXT = {
+      email: "hasanzafar034@gmail.com",
+      phone: "+923465774242"
+    };
+    const emailOK = ALPHA_NEXT.email && !ALPHA_NEXT.email.includes("YOUR_EMAIL");
+    const phoneOK = ALPHA_NEXT.phone && !ALPHA_NEXT.phone.includes("X");
+    const defaultText = "Hello Alpha Next, I would like to discuss your software and digital solutions.";
+    const emailLink = document.getElementById("emailLink");
+    const waLink = document.getElementById("waLink");
+    const smsLink = document.getElementById("smsLink");
+    function setupContactLink(el, type) {
+      el.addEventListener("click", e => {
+        if (type === "email" && !emailOK) { e.preventDefault(); alert("Add your business email in the ALPHA_NEXT settings at the bottom of this HTML file."); }
+        if (type !== "email" && !phoneOK) { e.preventDefault(); alert("Add your business phone number in the ALPHA_NEXT settings at the bottom of this HTML file."); }
+      });
+    }
+    if (emailOK) emailLink.href = `mailto:${ALPHA_NEXT.email}?subject=${encodeURIComponent("Enquiry for Alpha Next")}&body=${encodeURIComponent(defaultText)}`;
+    if (phoneOK) {
+      waLink.href = `https://wa.me/${ALPHA_NEXT.phone}?text=${encodeURIComponent(defaultText)}`;
+      waLink.target = "_blank"; waLink.rel = "noopener";
+      smsLink.href = `sms:${ALPHA_NEXT.phone}?body=${encodeURIComponent(defaultText)}`;
+    }
+    setupContactLink(emailLink, "email"); setupContactLink(waLink, "whatsapp"); setupContactLink(smsLink, "sms");
+
+    document.getElementById("leadForm").addEventListener("submit", e => {
+      e.preventDefault();
+      const name = document.getElementById("name").value.trim();
+      const company = document.getElementById("company").value.trim();
+      const service = document.getElementById("service").value;
+      const details = document.getElementById("details").value.trim();
+      const method = document.querySelector('input[name="method"]:checked').value;
+      const message = [
+        "Hello Alpha Next,",
+        "",
+        "I would like to request a demo / discuss a project.",
+        `Name: ${name}`,
+        company ? `Company / organisation: ${company}` : "",
+        `Interested in: ${service}`,
+        `Project details: ${details}`,
+        "",
+        "Please let me know the next steps. Thank you."
+      ].filter(Boolean).join("\n");
+      if (method === "email") {
+        if (!emailOK) return alert("Add your business email in the ALPHA_NEXT settings at the bottom of this HTML file.");
+        window.location.href = `mailto:${ALPHA_NEXT.email}?subject=${encodeURIComponent("Alpha Next — " + service)}&body=${encodeURIComponent(message)}`;
+      } else if (method === "sms") {
+        if (!phoneOK) return alert("Add your business phone number in the ALPHA_NEXT settings at the bottom of this HTML file.");
+        window.location.href = `sms:${ALPHA_NEXT.phone}?body=${encodeURIComponent(message)}`;
+      } else {
+        if (!phoneOK) return alert("Add your WhatsApp number in the ALPHA_NEXT settings at the bottom of this HTML file.");
+        window.open(`https://wa.me/${ALPHA_NEXT.phone}?text=${encodeURIComponent(message)}`, "_blank", "noopener");
+      }
+    });
+    document.querySelectorAll("[data-service]").forEach(a => a.addEventListener("click", () => {
+      document.getElementById("service").value = a.dataset.service;
+    }));
+    const menu = document.getElementById("menu"), nav = document.getElementById("navlinks");
+    menu.addEventListener("click", () => { const open = nav.classList.toggle("open"); menu.setAttribute("aria-expanded", String(open)); menu.textContent = open ? "×" : "☰"; });
+    nav.querySelectorAll("a").forEach(a => a.addEventListener("click", () => { nav.classList.remove("open"); menu.setAttribute("aria-expanded", "false"); menu.textContent = "☰"; }));
+    document.getElementById("year").textContent = new Date().getFullYear();
+    if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      const io = new IntersectionObserver(entries => entries.forEach(entry => { if (entry.isIntersecting) { entry.target.classList.add("in"); io.unobserve(entry.target); } }), { threshold: .1 });
+      document.querySelectorAll(".reveal").forEach(el => io.observe(el));
+    } else document.querySelectorAll(".reveal").forEach(el => el.classList.add("in"));
+  </script>
+</body>
+
+</html>
